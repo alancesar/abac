@@ -1,0 +1,2 @@
+p, r.sub.HasRole('middle-office'), *, *
+p, r.sub.PartnerID == '123', /secure-endpoint, GET
