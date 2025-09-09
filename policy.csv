@@ -1,2 +1,10 @@
-p, r.sub.HasRole('middle-office'), *, *
-p, r.sub.PartnerID == '123', /secure-endpoint, GET
+p, r.sub.HasRole('middle-office'), *, *, true
+
+p, r.sub.HasRole('correspondent'), exchange, write, r.env.IsWindowOpen('business-days')
+p, r.sub.HasRole('correspondent'), exchange, read, r.env.IsWindowOpen('business-days')
+
+p, r.sub.HasRole('regular-user'), exchange, write, r.env.IsWindowOpen('business-hours')
+p, r.sub.HasRole('regular-user'), exchange, read, true
+
+p, true, quotes, read, true
+p, r.sub.HasRole('correspondent'), quotes, write, r.env.IsWindowOpen('business-days')
